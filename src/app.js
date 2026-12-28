@@ -8,7 +8,11 @@ const USAGE = [
   '  node src/app.js delete <mã khoản chi>                          xóa một khoản chi của tháng này',
 ];
 
-const HANDLERS = {};
+const { handleList } = require('./commands/list');
+
+const HANDLERS = {
+  list: handleList,
+};
 
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['list', '2026-12'].
 // Trả { code: mã thoát, lines: các dòng in ra màn hình (console.log), errors: các dòng báo lỗi (console.error) }.

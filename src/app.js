@@ -6,18 +6,21 @@ const USAGE = [
   '  node src/app.js list [YYYY-MM]                                 các khoản chi của tháng',
   '  node src/app.js total [YYYY-MM]                                tổng theo danh mục so với hạn mức',
   '  node src/app.js delete <mã khoản chi>                          xóa một khoản chi của tháng này',
+  '  node src/app.js budget [mã danh mục]                           ngân sách còn lại mỗi ngày tới hết tháng',
 ];
 
 const { handleList } = require('./commands/list');
 const { handleTotal } = require('./commands/total');
 const { handleAdd } = require('./commands/add');
 const { handleDelete } = require('./commands/delete');
+const { handleBudget } = require('./commands/budget');
 
 const HANDLERS = {
   list: handleList,
   total: handleTotal,
   add: handleAdd,
   delete: handleDelete,
+  budget: handleBudget,
 };
 
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['list', '2026-12'].

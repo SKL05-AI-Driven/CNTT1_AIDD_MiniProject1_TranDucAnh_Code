@@ -6,6 +6,7 @@
 - `node scripts/try.js total 2026-12`: tổng hợp theo danh mục so với hạn mức.
 - `node scripts/try.js add 2026-12-18 35000 an-uong Cơm trưa`: thử ghi khoản chi mới (không sửa `data/`).
 - `node scripts/try.js delete GD016`: thử xóa khoản chi tháng hiện tại.
+- `node scripts/try.js budget`: xem định mức chi mỗi ngày tới hết tháng.
 
 ## Cấu trúc thư mục
 - `src/`: mã nguồn chính; `src/app.js` export `{ run, USAGE }`, `src/store.js` đọc/ghi JSON, `src/dates.js` xử lý ngày UTC.
@@ -22,7 +23,7 @@
 ## Yêu cầu chấp nhận (AC)
 - AC-1: `npm test` đạt `18/18`; câu chữ, định dạng và mã thoát khớp `docs/contract.md`.
 - AC-2: Kiểm lỗi đúng thứ tự; dữ liệu không đổi khi lệnh lỗi hoặc chạy qua `scripts/try.js`.
-- AC-3: Lệnh mở theo spec đã duyệt phải kiểm chứng được qua `scripts/try.js` (cả ca thành công và ca lỗi).
+- AC-3: Lệnh `budget` tính định mức ngày tới hết tháng (gồm hôm nay), làm tròn xuống `1.000` đ, báo thẳng số tiền vượt.
 - AC-4: `data/` nguyên vẹn ở mọi commit; `git status --short` sạch sau mỗi task.
 
 ## Không được làm

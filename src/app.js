@@ -9,9 +9,11 @@ const USAGE = [
 ];
 
 const { handleList } = require('./commands/list');
+const { handleTotal } = require('./commands/total');
 
 const HANDLERS = {
   list: handleList,
+  total: handleTotal,
 };
 
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['list', '2026-12'].

@@ -8,11 +8,16 @@ const USAGE = [
   '  node src/app.js delete <mã khoản chi>                          xóa một khoản chi của tháng này',
 ];
 
+const HANDLERS = {};
+
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['list', '2026-12'].
 // Trả { code: mã thoát, lines: các dòng in ra màn hình (console.log), errors: các dòng báo lỗi (console.error) }.
-// Chưa làm lệnh nào: lệnh nào cũng trả cách dùng, mã thoát 1.
 function run(params) {
-  return { code: 1, errors: USAGE };
+  if (!params || !params.length) return { code: 1, errors: USAGE };
+  const [command, ...args] = params;
+  const handler = Object.prototype.hasOwnProperty.call(HANDLERS, command) ? HANDLERS[command] : null;
+  if (!handler) return { code: 1, errors: USAGE };
+  return handler(args);
 }
 
 if (require.main === module) {
